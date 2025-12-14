@@ -1,0 +1,321 @@
+@import url('./../../theme.css');
+
+/* ================================================
+   SAFE RESET (SCOPED ONLY - DOES NOT BREAK ROUTER)
+=================================================== */
+.home-container *,
+.sidebar1 *,
+.main-content * {
+  font-family: "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+/* Wrapper */
+.homepage-wrapper {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ================================================
+   HOLOGRAM BACKGROUND
+=================================================== */
+.home-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  color: black;
+
+  background: 
+    radial-gradient(circle at 15% 25%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+    linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e0e7ff 100%);
+  
+  position: relative;
+  overflow: hidden;
+}
+
+.home-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  animation: float 15s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-20px) translateX(10px); }
+}
+
+/* ================================================
+   SIDEBAR (NEON PANEL)
+=================================================== */
+.sidebar1 {
+  width: 260px;
+  padding: 25px;
+
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+  backdrop-filter: blur(20px);
+  border-right: 2px solid rgba(37, 99, 235, 0.2);
+  border-radius: 0 18px 18px 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  box-shadow: 0 20px 60px rgba(37, 99, 235, 0.15);
+}
+
+/* Neon outline */
+.sidebar1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid transparent;
+
+  background: linear-gradient(135deg, #2563eb, #8b5cf6, #ec4899) border-box;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0.35;
+}
+
+/* ================================================
+   PROFILE SECTION
+=================================================== */
+.profile-section {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.profile-photo {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #2563eb;
+  box-shadow: 0 0 30px rgba(37, 99, 235, 0.6), 0 0 60px rgba(37, 99, 235, 0.3);
+}
+
+.profile-section h3 {
+  font-size: 18px;
+  margin-top: 10px;
+  font-weight: 700;
+  color: white;
+}
+
+.profile-section p {
+  font-size: 14px;
+  opacity: 0.7;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ================================================
+   SIDEBAR BUTTONS
+=================================================== */
+.sidebar-links {
+  width: 100%;
+}
+
+.sidebar-links button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px;
+  margin: 7px 0;
+
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
+  border: 2px solid rgba(37, 99, 235, 0.15);
+  border-radius: var(--border-radius);
+
+  color: #2d3748;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.08);
+}
+
+.sidebar-links button:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%);
+  color: white;
+  transform: translateX(4px) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+  border-color: transparent;
+}
+
+/* ACTIVE BUTTON */
+.sidebar-links .active {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
+  color: white !important;
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.5) !important;
+  transform: translateX(4px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Logout Button */
+.logout-btn {
+  margin-top: 25px !important;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  color: #fff !important;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #f87171, #ea5455) !important;
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.5);
+}
+
+/* ================================================
+   MAIN CONTENT AREA
+=================================================== */
+.main-content {
+  flex: 1;
+  padding: 40px 60px;
+  overflow-y: auto;
+}
+
+/* Neon Scrollbar */
+.main-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: var(--gradient-blue);
+  border-radius: var(--border-radius);
+}
+
+/* Title */
+.welcome-title {
+  font-size: 42px;
+  font-weight: 800;
+
+  background: linear-gradient(90deg, #2563eb 0%, #1e40af 50%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin-bottom: 25px;
+}
+
+/* ================================================
+   UPLOAD CARD
+=================================================== */
+.upload-card {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(139, 92, 246, 0.05) 100%);
+  border: 2px solid rgba(37, 99, 235, 0.15);
+  border-radius: 22px;
+  padding: 25px;
+
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.1);
+  transition: var(--transition);
+}
+
+.upload-card:hover {
+  border-color: rgba(37, 99, 235, 0.25);
+  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.2);
+}
+
+.upload-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 50px;
+  border: none;
+
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  transition: var(--transition);
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.6);
+}
+
+/* ================================================
+   FILES CARD
+=================================================== */
+.files-card {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(236, 72, 153, 0.05) 100%);
+  border: 2px solid rgba(139, 92, 246, 0.15);
+  border-radius: 22px;
+  padding: 25px;
+
+  backdrop-filter: blur(14px);
+  transition: var(--transition);
+}
+
+.files-card:hover {
+  border-color: rgba(139, 92, 246, 0.25);
+  box-shadow: 0 12px 35px rgba(139, 92, 246, 0.15);
+}
+
+.file-list {
+  list-style: none;
+  margin-top: 18px;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 16px;
+  border-radius: var(--border-radius);
+  margin-bottom: 12px;
+
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.06) 0%, rgba(139, 92, 246, 0.04) 100%);
+  border: 2px solid rgba(37, 99, 235, 0.1);
+
+  transition: var(--transition);
+}
+
+.file-item:hover {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(139, 92, 246, 0.08) 100%);
+  border-color: rgba(37, 99, 235, 0.2);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.15);
+  transform: translateX(4px);
+}
+
+/* File Action Buttons */
+.file-actions button {
+  padding: 7px 14px;
+  border-radius: 50px;
+  border: none;
+
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.file-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+}/* Empty state */
+.empty {
+  opacity: 0.6;
+  font-style: italic;
+}

@@ -1,0 +1,91 @@
+@import url('./../../theme.css');
+
+.files-container {
+  padding: 30px;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+  background: var(--bg-gradient);
+}
+
+.files-title {
+  font-size: 32px;
+  margin-bottom: 30px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.files-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(600px, 3fr));
+  gap: 25px;
+}
+
+.file-card {
+  padding: 20px;
+  border-radius: var(--border-radius);
+  background: white;
+  box-shadow: var(--shadow-md);
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: var(--transition);
+}
+
+.file-card:hover {
+  box-shadow: 0 0 20px rgba(52, 152, 219, 0.2);
+  transform: translateY(-4px);
+}
+
+.file-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* BUTTON GROUP */
+.file-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.file-buttons button {
+  padding: 12px;
+  border: 2px solid var(--border-light);
+  border-radius: var(--border-radius);
+
+  background: white;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.file-buttons button:hover {
+  background: var(--gradient-blue);
+  color: white;
+  border-color: var(--primary-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+/* BACK BUTTON */
+.back-btn {
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: var(--border-radius);
+  background: var(--gradient-blue);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md);
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+}

@@ -1,0 +1,96 @@
+@import url('./../../theme.css');
+
+.summary-container {
+  padding: 30px;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+  background: var(--bg-gradient);
+}
+
+.summary-title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* GENERATE CARD */
+.generate-card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 60%;
+  box-shadow: var(--shadow-md);
+}
+
+.generate-card p {
+  font-size: 17px;
+  margin-bottom: 15px;
+  color: var(--text-light);
+}
+
+.generate-card button {
+  padding: 12px 20px;
+  background: var(--gradient-blue);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: bold;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.generate-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+}
+
+.generate-card button:disabled {
+  background: var(--text-light);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* SUMMARY BOX */
+.summary-output {
+  margin-top: 30px;
+}
+
+.summary-output h2 {
+  font-size: 26px;
+  margin-bottom: 15px;
+  color: var(--text-dark);
+}
+
+.summary-box {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 16px;
+  color: var(--text-dark);
+  border: 2px solid var(--border-light);
+}
+
+.download-btn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: var(--gradient-blue);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: bold;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(52, 152, 219, 0.3);
+}
