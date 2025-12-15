@@ -9,6 +9,40 @@ import { Ollama } from "ollama";
 
 const ollama = new Ollama({ host: "http://localhost:11434" });
 
+// Wikipedia API function for fallback answers
+async function getWikipediaAnswer(question) {
+  try {
+    // Extract key terms from question
+    const searchQuery = question.replace(/\?/g, "").trim();
+    
+    const response = await fetch(
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(searchQuery)}`,
+      { headers: { "User-Agent": "MovieApp/1.0" } }
+    );
+
+    if (!response.ok) {
+      console.log(`Wikipedia search for "${searchQuery}" returned status ${response.status}`);
+      return null;
+    }
+
+    const data = await response.json();
+    
+    if (data.extract) {
+      console.log(`✓ Found Wikipedia article for: ${searchQuery}`);
+      return {
+        source: "Wikipedia",
+        content: data.extract,
+        title: data.title
+      };
+    }
+    
+    return null;
+  } catch (err) {
+    console.error("Wikipedia API Error:", err.message);
+    return null;
+  }
+}
+
 export async function callDeepSeekLocal(prompt) {
   try {
     // Try to use available models in order of preference
@@ -219,16 +253,45 @@ export const ask = async (req, res) => {
     const context = topChunks.join("\n\n---\n\n");
     
     if (topScore < 0.05) {
-      console.warn(`Low similarity score (${topScore.toFixed(4)}). Returning "not found" response.`);
-      const botReply = "This topic is not found in the selected notes.";
+      console.warn(`Low similarity score (${topScore.toFixed(4)}). Attempting Wikipedia fallback...`);
       
-      chat.messages.push({ sender: "bot", text: botReply });
-      await chat.save();
+      // Try Wikipedia fallback
+      const wikiResult = await getWikipediaAnswer(question);
+      
+      if (wikiResult) {
+        const wikiPrompt = `
+Based on this Wikipedia information about "${wikiResult.title}":
 
-      return res.json({ 
-        status: "outside_notes",
-        messages: chat.messages
-      });
+${wikiResult.content}
+
+User question: ${question}
+
+Provide a concise and helpful answer based on the information provided.
+`;
+        const botReply = await callDeepSeekLocal(wikiPrompt);
+        chat.messages.push({
+          sender: "bot",
+          text: botReply,
+          source: "Wikipedia"
+        });
+        await chat.save();
+
+        return res.json({
+          status: "wikipedia_fallback",
+          messages: chat.messages,
+          note: "Answer generated from Wikipedia as topic not found in selected notes"
+        });
+      } else {
+        // No Wikipedia result either
+        const botReply = "This topic is not found in the selected notes. Also couldn't find information on Wikipedia.";
+        chat.messages.push({ sender: "bot", text: botReply });
+        await chat.save();
+
+        return res.json({
+          status: "not_found",
+          messages: chat.messages
+        });
+      }
     }
     const prompt = `
 Use ONLY the following notes:
@@ -242,16 +305,47 @@ If the answer is not present in the notes, reply exactly: "Not in selected file"
 
     const botReply = await callDeepSeekLocal(prompt);
     if (botReply.trim().toLowerCase() === "not in selected file") {
-      chat.messages.push({
-        sender: "bot",
-        text: "This topic is not found in the selected notes."
-      });
-      await chat.save();
+      console.log("LLM indicated answer not in file. Trying Wikipedia fallback...");
+      
+      // Try Wikipedia fallback
+      const wikiResult = await getWikipediaAnswer(question);
+      
+      if (wikiResult) {
+        const wikiPrompt = `
+Based on this Wikipedia information about "${wikiResult.title}":
 
-      return res.json({
-        status: "outside_notes",
-        messages: chat.messages
-      });
+${wikiResult.content}
+
+User question: ${question}
+
+Provide a concise and helpful answer based on the information provided.
+`;
+        const wikiReply = await callDeepSeekLocal(wikiPrompt);
+        chat.messages.push({
+          sender: "bot",
+          text: wikiReply,
+          source: "Wikipedia"
+        });
+        await chat.save();
+
+        return res.json({
+          status: "wikipedia_fallback",
+          messages: chat.messages,
+          note: "Answer generated from Wikipedia as topic not found in selected notes"
+        });
+      } else {
+        // No Wikipedia result
+        chat.messages.push({
+          sender: "bot",
+          text: "This topic is not found in the selected notes. Also couldn't find information on Wikipedia."
+        });
+        await chat.save();
+
+        return res.json({
+          status: "not_found",
+          messages: chat.messages
+        });
+      }
     }
     chat.messages.push({ sender: "bot", text: botReply });
     await chat.save();
